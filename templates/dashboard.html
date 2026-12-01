@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}DARK IBRAHIM SECURITY SUITE v{{ version }} — All Tools{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>DARK IBRAHIM <span class="accent">SECURITY SUITE</span></h1>
+  <p class="hero-sub">17 security tools in one dashboard. Pick a tool, run it, read the result.
+  Only test systems you own or are authorized to test.</p>
+  <p class="hero-meta">{{ tools|length }} tools &nbsp;·&nbsp; v{{ version }} &nbsp;·&nbsp; local dashboard — http://127.0.0.1:5000</p>
+</section>
+
+<section class="tool-grid">
+  {% for tool in tools %}
+  <article class="card{% if tool.web_mode != 'run' %} card-special{% endif %}">
+    <div class="card-top">
+      <span class="card-num">{{ "%02d"|format(loop.index) }}</span>
+      <span class="card-cat">{{ tool.category }}</span>
+    </div>
+    <h2 class="card-name">{{ tool.name }}</h2>
+    <p class="card-desc">{{ tool.description }}</p>
+    {% if tool.web_mode == 'run' %}
+      <a class="btn btn-run" href="{{ url_for('tool_page', slug=tool.slug) }}">Open &amp; Run</a>
+    {% elif tool.web_mode == 'install-only' %}
+      <p class="card-warning">Install-only — needs sudo. Never run from a web page.</p>
+      <a class="btn btn-terminal" href="{{ url_for('tool_page', slug=tool.slug) }}">Install Instructions</a>
+    {% else %}
+      <p class="card-warning">Terminal only — interactive menu, no web run.</p>
+      <a class="btn btn-terminal" href="{{ url_for('tool_page', slug=tool.slug) }}">Terminal Instructions</a>
+    {% endif %}
+    <p class="card-repo"><a href="{{ tool.repo_url }}" target="_blank" rel="noopener">{{ tool.repo }}</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — DARK IBRAHIM SECURITY SUITE{% endblock %}
+{% block content %}
+<section class="tool-head">
+  <h1>{{ code }}</h1>
+  <p class="tool-desc">{{ message }}</p>
+  <p><a class="btn btn-run" href="{{ url_for('dashboard') }}">Back to all tools</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="DARK IBRAHIM SECURITY SUITE v{{ version }} — 17 security tools in one dashboard. For educational and authorized testing only.">
+  <title>{% block title %}DARK IBRAHIM SECURITY SUITE{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='logo.jpg') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <img class="brand-logo" src="{{ url_for('static', filename='logo.jpg') }}" alt="DARK IBRAHIM logo">
+      <span class="brand-text">
+        <span class="brand-name">DARK IBRAHIM</span>
+        <span class="brand-sub">SECURITY SUITE <span class="version">v{{ version }}</span></span>
+      </span>
+    </a>
+    <nav class="brand-links">
+      <a href="{{ website_url }}" target="_blank" rel="noopener">Website</a>
+      <a href="{{ telegram_url }}" target="_blank" rel="noopener">Telegram</a>
+      <a href="{{ url_for('dashboard') }}">All Tools</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>DARK IBRAHIM SECURITY SUITE v{{ version }}</strong> — 17 tools, one dashboard.</p>
+    <p>
+      <a href="{{ website_url }}" target="_blank" rel="noopener">darkibrahim193-tech.github.io</a>
+      &nbsp;·&nbsp;
+      <a href="{{ telegram_url }}" target="_blank" rel="noopener">Telegram @Hunter_1B4H14</a>
+    </p>
+    <p class="disclaimer">For educational purposes and authorized penetration testing only.
+    DARK IBRAHIM is not responsible for any misuse. Only test systems you own
+    or are authorized to test. Runs on Kali Linux, Kali NetHunter and Arch Linux.</p>
+  </footer>
+</body>
+</html>

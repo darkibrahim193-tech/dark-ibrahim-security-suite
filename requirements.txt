@@ -1,0 +1,18 @@
+# DARK IBRAHIM SECURITY SUITE v4.0.4 — union of all 17 tools' dependencies
+# Checked 2026-12-01: tools ssl-inspector, phish_guard, dark_ibrahim_b64,
+# dark_recon_suite, dark_network_scanner and dark_prompt_studio ship no
+# requirements.txt and use only the standard library. urllib3 is imported
+# directly by dark-ibrahim-toolkit (dir_discovery, http_probe, tech_detect),
+# so it is listed explicitly here instead of relying on requests to pull it.
+requests>=2.31
+urllib3>=2.0
+rich>=13.0
+pyfiglet>=0.6
+cryptography>=42.0.0,<52.0.0
+dnspython>=2.3
+instaloader>=4.10
+beautifulsoup4>=4.12
+colorama>=0.4.6
+Flask==3.0.3
+reportlab==4.2.5
+gunicorn==22.0.0

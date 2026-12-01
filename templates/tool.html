@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.name }} — DARK IBRAHIM SECURITY SUITE{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('dashboard') }}">&larr; All tools</a></p>
+
+<section class="tool-head">
+  <span class="card-cat">{{ tool.category }}</span>
+  <h1>{{ tool.name }}</h1>
+  <p class="tool-desc">{{ tool.description }}</p>
+  <p class="card-repo"><a href="{{ tool.repo_url }}" target="_blank" rel="noopener">github.com/darkibrahim193-tech/{{ tool.repo }}</a></p>
+</section>
+
+{% if tool.web_mode == 'run' %}
+<form class="tool-form" method="post" action="{{ url_for('tool_page', slug=tool.slug) }}">
+  {% for field in tool.fields %}
+    <div class="field">
+      {% if field.kind != 'checkbox' %}
+      <label for="f-{{ field.name }}">{{ field.label }}{% if field.required %} *{% endif %}</label>
+      {% endif %}
+      {% if field.kind == 'select' %}
+        <select id="f-{{ field.name }}" name="{{ field.name }}" {% if field.required %}required{% endif %}>
+          {% for value, label in field.options %}
+          <option value="{{ value }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      {% elif field.kind == 'textarea' or field.kind == 'token' %}
+        <textarea id="f-{{ field.name }}" name="{{ field.name }}" rows="4"
+          placeholder="{{ field.placeholder }}" {% if field.required %}required{% endif %}
+          {% if field.kind == 'token' %}autocomplete="off" spellcheck="false"{% endif %}></textarea>
+      {% elif field.kind == 'checkbox' %}
+        <label class="check-label">
+          <input type="checkbox" id="f-{{ field.name }}" name="{{ field.name }}" value="1">
+          {{ field.label }}
+        </label>
+      {% else %}
+        <input id="f-{{ field.name }}" type="text" name="{{ field.name }}"
+          placeholder="{{ field.placeholder }}" {% if field.required %}required{% endif %}
+          autocomplete="off" spellcheck="false">
+      {% endif %}
+      {% if field.help %}
+        <p class="field-help">{{ field.help }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+  <button class="btn btn-run" type="submit">Run {{ tool.name }}</button>
+  <p class="field-help">Runs locally with a 60-second limit. At most 10 runs per minute per IP.</p>
+</form>
+{% if tool.slug == 'dark-ibrahim-insta-eye' %}
+<p class="notice">Public profile lookup only. This page never asks for an Instagram
+password — do not enter one anywhere here.</p>
+{% endif %}
+{% if tool.slug == 'dark-http-headers-scanner' %}
+<p class="notice">This tool is itself a Flask app. The dashboard does <strong>not</strong>
+start a second web server — it runs the tool's own CLI (<code>main.py &lt;url&gt; --json</code>).</p>
+{% endif %}
+{% else %}
+<div class="notice-box">
+  <p class="notice">{{ tool.note }}</p>
+  <p>Run it in a terminal:</p>
+  {% for cmd in tool.terminal %}
+  <pre class="terminal-cmd"><code>{{ cmd }}</code></pre>
+  {% endfor %}
+  {% if tool.web_mode == 'install-only' %}
+  <p class="warning-text">Warning: the installer needs sudo and installs system packages.
+  Only run it on a machine you own, and only after reading
+  <code>install.sh</code> yourself.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

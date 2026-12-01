@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Result — {{ tool.name }}{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('tool_page', slug=tool.slug) }}">&larr; Back to {{ tool.name }}</a>
+&nbsp;·&nbsp;<a href="{{ url_for('dashboard') }}">All tools</a></p>
+
+<section class="tool-head">
+  <span class="card-cat">{{ tool.category }}</span>
+  <h1>{{ tool.name }} — Result</h1>
+</section>
+
+{% if result.command %}
+<p class="cmd-line">Command: <code>{{ result.command }}</code></p>
+{% endif %}
+
+{% if result.ok %}
+<p class="status status-ok">Finished — exit code {{ result.returncode }}.</p>
+{% else %}
+<p class="status status-bad">{{ result.error }}</p>
+{% endif %}
+
+{% if result.stdout %}
+<h2>Output</h2>
+<pre class="output">{{ result.stdout }}</pre>
+{% endif %}
+{% if result.stderr %}
+<h2>Errors / warnings</h2>
+<pre class="output output-err">{{ result.stderr }}</pre>
+{% endif %}
+{% if not result.stdout and not result.stderr and result.ok %}
+<p class="field-help">The tool finished but printed no output.</p>
+{% endif %}
+
+<p><a class="btn btn-run" href="{{ url_for('tool_page', slug=tool.slug) }}">Run again</a></p>
+{% endblock %}
